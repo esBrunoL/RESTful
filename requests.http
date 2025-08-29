@@ -1,0 +1,27 @@
+
+### Health
+GET http://localhost:3000/health
+
+### REST - get all students
+GET http://localhost:3000/api/students
+
+### REST - filter by program
+GET http://localhost:3000/api/students?program=AI
+
+### REST - create student
+POST http://localhost:3000/api/students
+Content-Type: application/json
+
+{ "name": "Evan", "program": "AI" }
+
+### GraphQL - query
+POST http://localhost:3000/graphql
+Content-Type: application/json
+
+{ "query": "query($p:String){ students(program:$p){ id name program } }", "variables": {"p":"AI"} }
+
+### GraphQL - mutation
+POST http://localhost:3000/graphql
+Content-Type: application/json
+
+{ "query": "mutation{ addStudent(name: "Fiona", program: "Web Dev"){ id name program } }" }

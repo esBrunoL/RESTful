@@ -1,0 +1,80 @@
+{
+  "info": {
+    "name": "REST-GraphQL Starter",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/health"
+      }
+    },
+    {
+      "name": "REST - Get Students",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/students"
+      }
+    },
+    {
+      "name": "REST - Filter AI",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/students?program=AI"
+      }
+    },
+    {
+      "name": "REST - Create Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:3000/api/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Evan\", \"program\": \"AI\"}"
+        }
+      }
+    },
+    {
+      "name": "GraphQL - Query",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:3000/graphql",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\": \"query{ students{ id name program } }\"}"
+        }
+      }
+    },
+    {
+      "name": "GraphQL - Mutation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:3000/graphql",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\": \"mutation{ addStudent(name: \\\"Gina\\\", program: \\\"Cybersecurity\\\"){ id name program } }\"}"
+        }
+      }
+    }
+  ]
+}
